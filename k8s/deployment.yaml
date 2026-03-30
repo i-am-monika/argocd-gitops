@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mounika-app
+  namespace: default
+  labels:
+    app: mounika-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mounika-app
+  template:
+    metadata:
+      labels:
+        app: mounika-app
+    spec:
+      containers:
+        - name: mounika-app
+          image: mounika-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
